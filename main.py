@@ -1,24 +1,16 @@
-from fastapi import FastAPI, Depends
-from sqlalchemy.orm import Session
-from typing import List
+from fastapi import FastAPI
+from fastapi.responses import HTMLResponse
+from pathlib import Path
 
-import models
-import schemas
-from database import get_db
+from routers import products
 
 app = FastAPI(title="Product API")
 
-
-@app.post("/products", response_model=schemas.Product)
-def create_product(product: schemas.ProductCreate, db: Session = Depends(get_db)):
-    db_product = models.Product(**product.model_dump())
-    db.add(db_product)
-    db.commit()
-    db.refresh(db_product)
-    return db_product
+app.include_router(products.router)
 
 
-@app.get("/products", response_model=List[schemas.Product])
-def read_products(skip: int = 0, limit: int = 100, db: Session = Depends(get_db)):
-    products = db.query(models.Product).offset(skip).limit(limit).all()
-    return products
+@app.get("/", response_class=HTMLResponse, tags=["interface"])
+def read_root():
+    # Return a basic HTML file for the frontend
+    html_content = Path("index.html").read_text()
+    return HTMLResponse(content=html_content)
