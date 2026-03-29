@@ -4,11 +4,11 @@ This repository contains a simple RESTful API built with **FastAPI**, **SQLAlche
 
 ## Features
 
-- Define a `Product` model containing `id`, `name`, and `price`.
-- Database schema management and migrations using **Alembic**.
-- Two API endpoints:
-  - `POST /products`: Insert a new product into the database.
-  - `GET /products`: Retrieve all products as a JSON response.
+- **Full CRUD API:** Endpoints to Create, Read, Update, and Delete products.
+- **Frontend UI:** A simple vanilla HTML/JS interface available at the base URL (`/`).
+- **Data Validation:** Automatic validation of incoming data (e.g., price > 0, min/max lengths) using Pydantic.
+- **Soft Deletes:** Deleting a product marks it as `is_deleted` instead of removing it from the database permanently.
+- **Migrations:** Database schema management using **Alembic**.
 
 ## Tech Stack
 
